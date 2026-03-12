@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Patel — AI/ML Developer & Full-Stack Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy:       #0a192f;
+      --navy-light: #112240;
+      --navy-mid:   #0d1b2e;
+      --teal:       #64ffda;
+      --text-primary:   #ccd6f6;
+      --text-secondary: #8892b0;
+      --text-lightest:  #e6f1ff;
+      --font-sans: 'Inter', sans-serif;
+      --font-mono: 'Fira Code', monospace;
+      --transition: all 0.25s ease;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--navy);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ─── LAYOUT ──────────────────────────────────────── */
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ─── LEFT SIDEBAR ────────────────────────────────── */
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 40%;
+      min-width: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 80px 48px 80px 0;
+      flex-shrink: 0;
+    }
+
+    .sidebar-top {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .sidebar-name {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 600;
+      color: var(--text-lightest);
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .sidebar-title {
+      font-size: clamp(14px, 1.6vw, 18px);
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .sidebar-bio {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 300px;
+    }
+
+    /* NAV */
+    .sidebar-nav {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .nav-link .nav-line {
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-lightest);
+    }
+
+    .nav-link:hover .nav-line,
+    .nav-link.active .nav-line {
+      width: 64px;
+      background: var(--teal);
+    }
+
+    .nav-link.active {
+      color: var(--teal);
+    }
+
+    /* SOCIAL */
+    .sidebar-bottom {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .social-link {
+      color: var(--text-secondary);
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+    }
+
+    .social-link:hover {
+      color: var(--teal);
+      transform: translateY(-3px);
+    }
+
+    .social-link svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* ─── RIGHT CONTENT ───────────────────────────────── */
+
+    .content {
+      flex: 1;
+      padding: 80px 0 80px 64px;
+    }
+
+    /* ─── SECTIONS ────────────────────────────────────── */
+
+    .section {
+      margin-bottom: 120px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 40px;
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .section-heading::after {
+      content: '';
+      display: block;
+      height: 1px;
+      width: 100%;
+      background: var(--navy-light);
+    }
+
+    .section-number {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--teal);
+      font-weight: 400;
+    }
+
+    /* ─── ABOUT ───────────────────────────────────────── */
+
+    .about-text p {
+      margin-bottom: 20px;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--text-secondary);
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-text a {
+      color: var(--teal);
+      border-bottom: 1px solid transparent;
+      transition: var(--transition);
+    }
+
+    .about-text a:hover {
+      border-color: var(--teal);
+    }
+
+    /* SKILLS GRID */
+    .skills-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 24px;
+    }
+
+    .skill-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .skill-item::before {
+      content: '▹';
+      color: var(--teal);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    /* ─── EXPERIENCE ──────────────────────────────────── */
+
+    .exp-item {
+      margin-bottom: 48px;
+      padding-left: 20px;
+      border-left: 2px solid var(--navy-light);
+      transition: var(--transition);
+    }
+
+    .exp-item:hover {
+      border-left-color: var(--teal);
+    }
+
+    .exp-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-header {
+      margin-bottom: 6px;
+    }
+
+    .exp-role {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .exp-role span {
+      color: var(--teal);
+    }
+
+    .exp-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin: 4px 0 12px;
+    }
+
+    .exp-desc {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tech-pill {
+      background: var(--navy-light);
+      color: var(--teal);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ─── PROJECTS ────────────────────────────────────── */
+
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .project-card {
+      background: var(--navy-light);
+      border: 1px solid rgba(100, 255, 218, 0.08);
+      border-radius: 6px;
+      padding: 28px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(100, 255, 218, 0.3);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .project-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 16px;
+    }
+
+    .project-name {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+
+    .project-card:hover .project-name {
+      color: var(--teal);
+    }
+
+    .project-link {
+      color: var(--text-secondary);
+      transition: var(--transition);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .project-link:hover {
+      color: var(--teal);
+    }
+
+    .project-link svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .project-desc {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .project-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ─── CONTACT ─────────────────────────────────────── */
+
+    .contact-inner {
+      max-width: 520px;
+    }
+
+    .contact-overline {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--teal);
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .contact-heading {
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 600;
+      color: var(--text-lightest);
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+
+    .contact-text {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      margin-bottom: 36px;
+    }
+
+    .btn-teal {
+      display: inline-block;
+      padding: 16px 28px;
+      border: 1px solid var(--teal);
+      border-radius: 4px;
+      color: var(--teal);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      background: transparent;
+      transition: var(--transition);
+    }
+
+    .btn-teal:hover {
+      background: rgba(100, 255, 218, 0.1);
+    }
+
+    /* ─── FOOTER ──────────────────────────────────────── */
+
+    .footer {
+      padding: 20px 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: left;
+    }
+
+    .footer a {
+      color: var(--teal);
+      transition: var(--transition);
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ─── MOBILE ──────────────────────────────────────── */
+
+    @media (max-width: 860px) {
+      .container {
+        flex-direction: column;
+        padding: 0 24px;
+      }
+
+      .sidebar {
+        position: relative;
+        height: auto;
+        width: 100%;
+        min-width: unset;
+        padding: 60px 0 40px;
+        border-bottom: 1px solid var(--navy-light);
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .sidebar-nav {
+        display: none;
+      }
+
+      .sidebar-bottom {
+        margin-top: 32px;
+      }
+
+      .content {
+        padding: 60px 0 60px 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .sidebar-name {
+        font-size: 28px;
+      }
+
+      .section {
+        margin-bottom: 80px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card {
+        padding: 20px;
+      }
+    }
+
+    /* ─── SCROLLBAR ───────────────────────────────────── */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--navy);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--navy-light);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ═══════════════════════════════════════
+       LEFT SIDEBAR
+  ════════════════════════════════════════ -->
+  <aside class="sidebar">
+
+    <div class="sidebar-top">
+      <div>
+        <h1 class="sidebar-name">Love Patel</h1>
+        <p class="sidebar-title">AI/ML Developer &amp;<br>Full-Stack Engineer</p>
+      </div>
+      <p class="sidebar-bio">
+        I build AI-powered tools and full-stack apps that solve real problems — clean code, practical results.
+      </p>
+
+      <nav class="sidebar-nav" aria-label="Primary">
+        <a class="nav-link active" href="#about" onclick="scrollTo('about')">
+          <span class="nav-line"></span>About
+        </a>
+        <a class="nav-link" href="#experience" onclick="scrollTo('experience')">
+          <span class="nav-line"></span>Experience
+        </a>
+        <a class="nav-link" href="#projects" onclick="scrollTo('projects')">
+          <span class="nav-line"></span>Projects
+        </a>
+        <a class="nav-link" href="#contact" onclick="scrollTo('contact')">
+          <span class="nav-line"></span>Contact
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <!-- GitHub -->
+      <a class="social-link" href="https://github.com/itslovepatel" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </svg>
+      </a>
+      <!-- LinkedIn -->
+      <a class="social-link" href="https://linkedin.com/in/lovepatel" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+      </a>
+      <!-- Email -->
+      <a class="social-link" href="mailto:lovepatelforwork@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-.904.732-1.636 1.636-1.636h.749L12 11.73 21.615 3.82h.749c.904 0 1.636.732 1.636 1.636z"/>
+        </svg>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- ═══════════════════════════════════════
+       RIGHT CONTENT
+  ════════════════════════════════════════ -->
+  <main class="content">
+
+    <!-- ── ABOUT ───────────────────────────── -->
+    <section id="about" class="section">
+      <h2 class="section-heading">
+        <span class="section-number">01.</span> About Me
+      </h2>
+      <div class="about-text">
+        <p>
+          I build AI-powered tools and full-stack apps — currently interning at
+          NovusARC
+          where I'm shipping a bulk resume processing pipeline that handles high-volume HR screening at scale. It's the kind of project that sits right at the intersection of machine learning and real-world product work, which is exactly where I want to be.
+        </p>
+        <p>
+          I'm a third-year student at
+          <a href="https://paruluniversity.ac.in" target="_blank" rel="noopener">Parul University</a>,
+          studying B.Sc. IT with a specialization in AI &amp; ML. Outside of coursework, I'm
+          <a href="https://aws.amazon.com/certification/certified-cloud-practitioner/" target="_blank" rel="noopener">AWS Certified</a>
+          and I've shipped 8+ projects — ranging from real-time computer vision to music emotion analysis to automated social media pipelines.
+        </p>
+        <p>
+          My work spans Python, TypeScript, React, FastAPI, and cloud infrastructure. I care about writing code that's not just clever but actually maintainable — and I care a lot about the product behind the code. If you can't explain why you built something, you probably shouldn't have.
+        </p>
+        <p>Here are a few technologies I've been working with recently:</p>
+        <div class="skills-grid">
+          <span class="skill-item">Python</span>
+          <span class="skill-item">TypeScript</span>
+          <span class="skill-item">scikit-learn / NLP</span>
+          <span class="skill-item">React / Next.js</span>
+          <span class="skill-item">FastAPI / Flask</span>
+          <span class="skill-item">AWS / Docker</span>
+          <span class="skill-item">MediaPipe / CV</span>
+          <span class="skill-item">Node.js</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── EXPERIENCE ──────────────────────── -->
+    <section id="experience" class="section">
+      <h2 class="section-heading">
+        <span class="section-number">02.</span> Experience
+      </h2>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-role">AI/ML Engineering Intern · <span>NovusARC</span></div>
+          <div class="exp-date">Jan 2026 — Present</div>
+        </div>
+        <p class="exp-desc">
+          Building an HR-tech platform for bulk resume processing. The system uses NLP-based scoring to match candidates against job descriptions at scale, reducing manual screening time significantly. Responsible for the Python backend, FastAPI endpoints, and the React/Next.js frontend dashboard.
+        </p>
+        <p class="exp-desc">
+          Working closely with the product team to ship features end-to-end — from data pipeline design to AWS deployment.
+        </p>
+        <div class="tech-pills">
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">FastAPI</span>
+          <span class="tech-pill">React</span>
+          <span class="tech-pill">Next.js</span>
+          <span class="tech-pill">AWS</span>
+          <span class="tech-pill">NLP</span>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-role">B.Sc. IT (AI &amp; ML) · <span>Parul University</span></div>
+          <div class="exp-date">2024 — Expected 2027</div>
+        </div>
+        <p class="exp-desc">
+          Studying computer science fundamentals alongside specialized coursework in machine learning, neural networks, computer vision, and data engineering. Leveraging the academic environment to build projects that go beyond coursework.
+        </p>
+        <div class="tech-pills">
+          <span class="tech-pill">Gujarat, India</span>
+          <span class="tech-pill">AWS Certified Cloud Practitioner</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── PROJECTS ────────────────────────── -->
+    <section id="projects" class="section">
+      <h2 class="section-heading">
+        <span class="section-number">03.</span> Projects
+      </h2>
+
+      <div class="projects-list">
+
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-name">Resume ATS</div>
+            <a class="project-link" href="https://github.com/itslovepatel/Resume-ATS" target="_blank" rel="noopener" aria-label="GitHub link">
+              <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </a>
+          </div>
+          <p class="project-desc">
+            Scores and ranks resumes against job descriptions using TF-IDF similarity. Built for HR teams screening candidates at scale — parses, vectorizes, and ranks in seconds.
+          </p>
+          <div class="project-pills">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">NLP</span>
+            <span class="tech-pill">scikit-learn</span>
+            <span class="tech-pill">TF-IDF</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-name">Hand-Tracked 3D Helmet</div>
+            <a class="project-link" href="https://github.com/itslovepatel/hand-tracked-3d-helmet" target="_blank" rel="noopener" aria-label="GitHub link">
+              <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </a>
+          </div>
+          <p class="project-desc">
+            Real-time 3D object that tracks your hand movement via webcam. No controllers needed — just your hand in front of the camera. Built with MediaPipe for hand landmark detection and Three.js for 3D rendering.
+          </p>
+          <div class="project-pills">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">MediaPipe</span>
+            <span class="tech-pill">Three.js</span>
+            <span class="tech-pill">Computer Vision</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-name">EmotiSound</div>
+            <a class="project-link" href="https://github.com/itslovepatel/emotisound-live" target="_blank" rel="noopener" aria-label="GitHub link">
+              <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </a>
+          </div>
+          <p class="project-desc">
+            Classifies the emotional tone of music in real-time — happy, sad, calm, energetic. Uses audio feature extraction with librosa and a trained classifier to label music mood live as it plays.
+          </p>
+          <div class="project-pills">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">librosa</span>
+            <span class="tech-pill">scikit-learn</span>
+            <span class="tech-pill">Audio ML</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-name">AutoPost Social Media</div>
+            <a class="project-link" href="https://github.com/lovex-69/AutoPostOnAllSocialMedia" target="_blank" rel="noopener" aria-label="GitHub link">
+              <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </a>
+          </div>
+          <p class="project-desc">
+            One script, all platforms. Automates social media posting across multiple networks simultaneously — write once, publish everywhere. A practical automation tool built for content creators and marketers.
+          </p>
+          <div class="project-pills">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">Automation</span>
+            <span class="tech-pill">APIs</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-name">TalentScout Bot</div>
+            <a class="project-link" href="https://github.com/lovex-69/TalentScout_Bot" target="_blank" rel="noopener" aria-label="GitHub link">
+              <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </a>
+          </div>
+          <p class="project-desc">
+            AI-powered recruitment bot that autonomously finds and screens candidates. Automates the top-of-funnel recruitment process — sourcing, initial screening, and shortlisting without manual effort.
+          </p>
+          <div class="project-pills">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">AI</span>
+            <span class="tech-pill">HR Tech</span>
+            <span class="tech-pill">Automation</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-name">AgroLoop</div>
+            <a class="project-link" href="https://github.com/itslovepatel/AgroLoop" target="_blank" rel="noopener" aria-label="GitHub link">
+              <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </a>
+          </div>
+          <p class="project-desc">
+            Smart agriculture dashboard for crop monitoring and farm data insights. Built with Next.js and TypeScript, providing farmers and agronomists with a clean interface for tracking crop health, sensor data, and farm analytics.
+          </p>
+          <div class="project-pills">
+            <span class="tech-pill">TypeScript</span>
+            <span class="tech-pill">Next.js</span>
+            <span class="tech-pill">Dashboard</span>
+            <span class="tech-pill">AgriTech</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── CONTACT ─────────────────────────── -->
+    <section id="contact" class="section">
+      <div class="contact-inner">
+        <p class="contact-overline">04. What's Next?</p>
+        <h2 class="contact-heading">Get In Touch</h2>
+        <p class="contact-text">
+          I'm currently open to freelance projects and internship opportunities. Whether you have a question, a project idea, or just want to say hi — my inbox is always open. I'll do my best to get back to you.
+        </p>
+        <a class="btn-teal" href="mailto:lovepatelforwork@gmail.com">Say Hello</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Designed &amp; Built by <a href="https://github.com/itslovepatel">Love Patel</a></p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  // ─── Intersection Observer: fade sections in ───────
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08 });
+
+  sections.forEach(s => observer.observe(s));
+
+  // ─── Scroll spy: highlight active nav link ─────────
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sectionIds = ['about', 'experience', 'projects', 'contact'];
+
+  function setActiveLink(id) {
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + id) {
+        link.classList.add('active');
+      }
+    });
+  }
+
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setActiveLink(entry.target.id);
+      }
+    });
+  }, {
+    rootMargin: '-30% 0px -60% 0px',
+    threshold: 0
+  });
+
+  sectionIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) spyObserver.observe(el);
+  });
+
+  // ─── Smooth scroll for nav links ──────────────────
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = link.getAttribute('href').slice(1);
+      const el = document.getElementById(target);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // ─── Trigger initial visibility ───────────────────
+  window.addEventListener('load', () => {
+    sections.forEach(s => {
+      const rect = s.getBoundingClientRect();
+      if (rect.top < window.innerHeight) {
+        s.classList.add('visible');
+      }
+    });
+  });
+</script>
+</body>
+</html>
